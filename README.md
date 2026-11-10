@@ -32,6 +32,7 @@ or directly:
 - `tools/ahk/general.ahk` - AutoHotkey v2 keyboard remappings.
 - `tools/clean_backups_and_ds.py` - Recursively removes Blender backups, `.kra~`, and `.DS_Store` files from the current directory. Use `run_script clean_backups_and_ds --dry-run` to preview.
 - `tools/images_to_pdf.py` - Converts images in a directory to a PDF. Requires ImageMagick's `magick` command as well as the Python dependencies.
+- `tools/pdf_to_png.py` - Renders each PDF page as a separate PNG. Use `run_script pdf_to_png <file.pdf>`; use `--dpi` or `--output-dir` to customize it.
 - `tools/restart_wacom_driver.ps1` - Restarts the Wacom driver service using `gsudo`.
 - `tools/f3d.bat` - Runs F3D from its default installation path.
 
