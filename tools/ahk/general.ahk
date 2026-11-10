@@ -51,6 +51,9 @@ CapsLock & r::SendText "|"
 ; CapsLock + T -> ~
 CapsLock & t::SendText "~"
 
+; CapsLock + W -> Ctrl+W
+CapsLock & w::Send "^w"
+
 ; CapsLock + . -> >=
 CapsLock & .::SendText ">="
 
