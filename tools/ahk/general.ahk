@@ -54,6 +54,9 @@ CapsLock & t::SendText "~"
 ; CapsLock + W -> Ctrl+W
 CapsLock & w::Send "^w"
 
+; CapsLock + N -> Esc
+CapsLock & n::Send "{Esc}"
+
 ; CapsLock + . -> >=
 CapsLock & .::SendText ">="
 
