@@ -25,31 +25,31 @@ LAlt & SC029::ShiftAltTab
 CapsLock::return
 
 ; CapsLock + / -> \
-CapsLock & /::SendText "\"
+CapsLock & /::Send "{\}"
 
 ; CapsLock + J/K -> ( )
-CapsLock & j::SendText "("
-CapsLock & k::SendText ")"
+CapsLock & j::Send "{(}"
+CapsLock & k::Send "{)}"
 
 ; CapsLock + U/I -> [ ]
-CapsLock & u::SendText "["
-CapsLock & i::SendText "]"
+CapsLock & u::Send "{[}"
+CapsLock & i::Send "{]}"
 
 ; CapsLock + L/: -> { }
-CapsLock & l::SendText "{"
+CapsLock & l::Send "{{}"
 
 ; SC027 = physical ;/: key on a US keyboard
-CapsLock & SC027::SendText "}"
+CapsLock & SC027::Send "{}}"
 
 ; CapsLock + O/P/M/E/R -> _ + - = |
-CapsLock & o::SendText "_"
-CapsLock & p::SendText "+"
-CapsLock & m::SendText "-"
-CapsLock & e::SendText "="
-CapsLock & r::SendText "|"
+CapsLock & o::Send "{_}"
+CapsLock & p::Send "{+}"
+CapsLock & m::Send "{-}"
+CapsLock & e::Send "{=}"
+CapsLock & r::Send "{|}"
 
 ; CapsLock + T -> ~
-CapsLock & t::SendText "~"
+CapsLock & t::Send "{~}"
 
 ; CapsLock + W -> Ctrl+W
 CapsLock & w::Send "^w"
@@ -57,11 +57,11 @@ CapsLock & w::Send "^w"
 ; CapsLock + N -> Esc
 CapsLock & n::Send "{Esc}"
 
-; CapsLock + . -> >=
-CapsLock & .::SendText ">="
+; CapsLock + . -> -> 
+CapsLock & .::SendText "->"
 
-; CapsLock + , -> <=
-CapsLock & ,::SendText "<="
+; CapsLock + , -> <-
+CapsLock & ,::SendText "<-"
 
 ; CapsLock + - -> — (em-dash)
 CapsLock & -::SendText "—"
