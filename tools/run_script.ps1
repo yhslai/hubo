@@ -64,9 +64,11 @@ else {
         # Use the call operator '&' to execute the command.
         # PowerShell will correctly pass the array of $remainingArgs as individual arguments.
         & $pythonPath $pyScriptPath $remainingArgs
+        exit $LASTEXITCODE
     }
     elseif (Test-Path $jsScriptPath) {
         & node $jsScriptPath $remainingArgs
+        exit $LASTEXITCODE
     }
     else {
         # If neither script was found, show an informative error.
