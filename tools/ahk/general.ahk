@@ -18,6 +18,47 @@ LAlt & SC029::ShiftAltTab
 
 
 ; -----------------------------
+; Search the current Explorer folder in Everything
+; -----------------------------
+
+#HotIf WinActive("ahk_class CabinetWClass ahk_exe explorer.exe")
+!e::SearchExplorerFolder()
+#HotIf
+
+SearchExplorerFolder() {
+    hwnd := WinActive("ahk_class CabinetWClass ahk_exe explorer.exe")
+    if !hwnd
+        return
+
+    ; On Windows 11, several tabs can share the same top-level HWND.
+    activeTab := 0
+    try activeTab := ControlGetHwnd("ShellTabWindowClass1", "ahk_id " hwnd)
+
+    for window in ComObject("Shell.Application").Windows {
+        try {
+            if window.HWND != hwnd
+                continue
+            if activeTab {
+                iid := "{000214E2-0000-0000-C000-000000000046}"
+                browser := ComObjQuery(window, iid, iid)
+                ComCall(3, browser, "ptr*", &tabHwnd := 0) ; IOleWindow::GetWindow
+                if tabHwnd != activeTab
+                    continue
+            }
+            folder := window.Document.Folder.Self.Path
+            if !DirExist(folder)
+                return ; Home, This PC, and other virtual folders have no filesystem path.
+
+            ; Escape trailing backslashes before the closing argument quote.
+            folder := RegExReplace(folder, "(\\+)$", "$1$1")
+            Run '"C:\Program Files\Everything\Everything.exe" -path "' folder '"'
+            return
+        }
+    }
+}
+
+
+; -----------------------------
 ; CapsLock symbol layer
 ; -----------------------------
 
@@ -57,11 +98,11 @@ CapsLock & w::Send "^w"
 ; CapsLock + N -> Esc
 CapsLock & n::Send "{Esc}"
 
-; CapsLock + . -> -> 
-CapsLock & .::SendText "->"
+; CapsLock + . -> => 
+CapsLock & .::SendText "=>"
 
-; CapsLock + , -> <-
-CapsLock & ,::SendText "<-"
+; CapsLock + , -> <=
+CapsLock & ,::SendText "<="
 
 ; CapsLock + - -> — (em-dash)
 CapsLock & -::SendText "—"
@@ -73,4 +114,22 @@ CapsLock & LCtrl::{
         SetCapsLockState "Off"
     else
         SetCapsLockState "On"
+}
+
+CapsLock & a::TerminalSlot(1)
+CapsLock & s::TerminalSlot(2)
+CapsLock & d::TerminalSlot(3)
+CapsLock & f::TerminalSlot(3)
+
+TerminalSlot(slot) {
+    static windows := Map()
+
+    if GetKeyState("Shift", "P") {
+        if hwnd := WinExist("A")
+            windows[slot] := hwnd
+        return
+    }
+
+    if windows.Has(slot) && WinExist("ahk_id " windows[slot])
+        WinActivate("ahk_id " windows[slot])
 }
