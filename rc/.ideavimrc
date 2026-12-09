@@ -41,3 +41,56 @@ nnoremap zC :action Macro.FoldCurrentMethod<CR>
 map <Tab> :action dev.sweep.assistant.autocomplete.edit.AcceptEditCompletionAction<CR>
 
 inoremap <C-S-n> <Up>
+
+"" ---- Zed parity: mirrors %APPDATA%/Zed/keymap.json and Zed's vim defaults ----
+" <Action>(X) mappings replay their text as keys here, so every IDE action uses :action X<CR>
+set commentary
+
+" Which side owns each key (n=normal, v=visual, i=insert, a=all)
+sethandler <C-C> a:vim
+sethandler <C-W> a:vim
+sethandler <C-P> a:vim
+sethandler <C-K> a:vim
+sethandler <C-V> n-v:vim i:ide
+sethandler <C-F4> i:vim n-v:ide
+sethandler <A-w> n-v:vim i:ide
+sethandler <A-b> n-v:vim i:ide
+sethandler <A-e> n-v:vim i:ide
+
+" Ctrl+C copies (the whole line in normal mode); in insert it stays Vim's Esc
+nnoremap <C-C> "+yy
+vnoremap <C-C> "+y
+" Ctrl+P opens the file finder; Ctrl+K shows signature help in insert
+nnoremap <C-P> :action GotoFile<CR>
+vnoremap <C-P> <Esc>:action GotoFile<CR>
+inoremap <C-P> <C-O>:action GotoFile<CR>
+inoremap <C-K> <C-O>:action ParameterInfo<CR>
+" AutoHotkey turns a physical Ctrl+W into Ctrl+F4: close tab outside insert, delete word in insert
+inoremap <C-F4> <C-W>
+
+" Alt+W/B/E: camelCase subword motions (IdeaVim built-ins, so they work with operators too)
+noremap <A-w> [w
+noremap <A-b> [b
+noremap <A-e> ]w
+
+" = and == use the real formatter instead of auto-indent
+vnoremap = :action ReformatCode<CR><Esc>
+nnoremap == V:action ReformatCode<CR><Esc>
+
+" Zed vim-mode defaults
+nnoremap gy :action GotoTypeDeclaration<CR>
+nnoremap gI :action GotoImplementation<CR>
+nnoremap gA :action FindUsages<CR>
+nnoremap cd :action RenameElement<CR>
+nnoremap g. :action ShowIntentionActions<CR>
+nnoremap gh :action QuickJavaDoc<CR>
+nnoremap gH :action ShowErrorDescription<CR>
+nnoremap ]d :action GotoNextError<CR>
+nnoremap [d :action GotoPreviousError<CR>
+nnoremap g] :action GotoNextError<CR>
+nnoremap g[ :action GotoPreviousError<CR>
+nnoremap ]c :action VcsShowNextChangeMarker<CR>
+nnoremap [c :action VcsShowPrevChangeMarker<CR>
+nnoremap gs :action FileStructurePopup<CR>
+nnoremap gS :action GotoSymbol<CR>
+nnoremap g/ :action FindInPath<CR>
