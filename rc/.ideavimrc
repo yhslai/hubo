@@ -13,7 +13,12 @@ set incsearch
 map Q gq
 
 " Surround support (S key)
+"   csr)   [a] -> (a)    change
+"   dsr    [a] -> a      delete
+"   ysiw)  a   -> (a)    wrap word
+"   r=[]  b=()  B={}  a=<>    (use r, not ], for [] here)
 set surround
+
 
 
 "" -- Map IDE actions to IdeaVim -- https://jb.gg/abva4t
@@ -94,3 +99,9 @@ nnoremap [c :action VcsShowPrevChangeMarker<CR>
 nnoremap gs :action FileStructurePopup<CR>
 nnoremap gS :action GotoSymbol<CR>
 nnoremap g/ :action FindInPath<CR>
+nnoremap gb :action GotoSuperMethod<CR>
+
+
+" Yank/delete/put use the system clipboard; p pastes through the IDE (imports, reformat)
+set clipboard+=unnamed
+set clipboard+=ideaput
