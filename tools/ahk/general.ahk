@@ -95,6 +95,11 @@ CapsLock & t::Send "{~}"
 ; CapsLock + W -> Ctrl+W
 CapsLock & w::Send "^w"
 
+; Zed and Rider: physical Ctrl+W -> Ctrl+F4 (their keymaps close the tab with it)
+#HotIf WinActive("ahk_exe Zed.exe") || WinActive("ahk_exe rider64.exe")
+$^w::Send "^{F4}"
+#HotIf
+
 ; CapsLock + N -> Esc
 CapsLock & n::Send "{Esc}"
 
