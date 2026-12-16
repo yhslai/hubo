@@ -124,7 +124,7 @@ CapsLock & LCtrl::{
 CapsLock & a::TerminalSlot(1)
 CapsLock & s::TerminalSlot(2)
 CapsLock & d::TerminalSlot(3)
-CapsLock & f::TerminalSlot(3)
+CapsLock & f::TerminalSlot(4)
 
 TerminalSlot(slot) {
     static windows := Map()
