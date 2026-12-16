@@ -72,3 +72,6 @@ Function Touch-File
     }
 }
 Set-Alias touch Touch-File
+
+
+Import-Module posh-git
