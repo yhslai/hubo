@@ -43,7 +43,7 @@ nnoremap ]m :action MethodDown<CR>
 nnoremap zC :action Macro.FoldCurrentMethod<CR>
 
 " Sweep AI Tab completion mapping
-imap <Tab> :action dev.sweep.assistant.autocomplete.edit.AcceptEditCompletionAction<CR>
+map <Tab> :action dev.sweep.assistant.autocomplete.edit.AcceptEditCompletionAction<CR>
 
 inoremap <C-S-n> <Up>
 
