@@ -43,7 +43,7 @@ nnoremap ]m :action MethodDown<CR>
 nnoremap zC :action Macro.FoldCurrentMethod<CR>
 
 " Sweep AI Tab completion mapping
-map <Tab> :action dev.sweep.assistant.autocomplete.edit.AcceptEditCompletionAction<CR>
+imap <Tab> :action dev.sweep.assistant.autocomplete.edit.AcceptEditCompletionAction<CR>
 
 inoremap <C-S-n> <Up>
 
@@ -61,6 +61,8 @@ sethandler <C-F4> i:vim n-v:ide
 sethandler <A-w> n-v:vim i:ide
 sethandler <A-b> n-v:vim i:ide
 sethandler <A-e> n-v:vim i:ide
+sethandler <C-O> a:vim
+sethandler <C-I> a:vim
 
 " Ctrl+C copies (the whole line in normal mode); in insert it stays Vim's Esc
 nnoremap <C-C> "+yy
